@@ -18,6 +18,19 @@ function updateActiveLink() {
         const isActive = link.getAttribute("href") === `#${currentSection}`;
         link.classList.toggle("active", isActive);
     });
+
+// Update browser tab title (homepage only)
+if (document.body.classList.contains("home-page")) {
+    const pageTitles = {
+        home: "Home",
+        seminars: "Seminars",
+        about: "About me"
+    };
+
+    const sectionTitle = pageTitles[currentSection] || "Home";
+
+    document.title = `${sectionTitle} | My Portfolio`;
+}
 }
 
 window.addEventListener("scroll", updateActiveLink);
